@@ -2,8 +2,11 @@ package moe.nea.frobmatrix.types.room;
 
 import io.reactivex.rxjava3.annotations.Nullable;
 import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Single;
+import moe.nea.frobmatrix.MxEventId;
 import moe.nea.frobmatrix.MxRoomId;
 import moe.nea.frobmatrix.MxUserId;
+import moe.nea.frobmatrix.event.EventContent;
 import moe.nea.frobmatrix.types.KeyedStateEventMap;
 import moe.nea.frobmatrix.types.MatrixObject;
 import moe.nea.frobmatrix.types.event.RoomEvent;
@@ -32,11 +35,11 @@ public interface MatrixRoom extends MatrixObject {
 
 	Observable<JoinState> observeJoinState();
 
-
 	Observable<Optional<String>> roomName();
 
 	Observable<String> roomTitle();
 
 	MxRoomId roomId();
 
+	Single<MxEventId> sendMessageEvent(EventContent<?> message);
 }

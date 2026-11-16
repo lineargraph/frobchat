@@ -1,11 +1,14 @@
 package moe.nea.frobmatrix.api;
 
 import moe.nea.frobmatrix.http.UriBuilder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 
 public class MatrixRESTClient {
+	private static final Logger log = LoggerFactory.getLogger(MatrixRESTClient.class);
 	private Authentication authentication;
 	private HttpClient client;
 	private String homeServer;
@@ -41,6 +44,11 @@ public class MatrixRESTClient {
 	}
 
 	public <T> T execute(Route<T> route) {
-		return route.execute(this).body().get();
+		try {
+			return route.execute(this).body().get();
+		} catch (Exception e) {
+			log.error("Error while requesting {}", route.rawPath(), e);
+			throw e;
+		}
 	}
 }

@@ -11,7 +11,7 @@
 	xmlns="http://javafx.com/javafx"
 	fx:controller="moe.nea.frobmatrix.ui.view.ChannelButton"
 >
-	<HBox>
+	<HBox onMouseClicked="#clickChannel">
 		<FontIcon fx:id="icon">
 			<iconCode>
 				<Feather fx:value="HASH"/>

@@ -160,7 +160,7 @@ public class ResponseHelpers {
 	) {
 		return HttpResponse.BodySubscribers.mapping(parseJson(responseInfo, errorClass), response ->
 		{
-			throw new RuntimeException("Received error: " + response);
+			throw new RuntimeException("Received error: " + response.get());
 		});
 	}
 

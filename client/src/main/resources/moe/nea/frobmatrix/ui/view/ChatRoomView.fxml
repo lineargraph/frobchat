@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import moe.nea.frobmatrix.ui.view.ChatRoomView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import org.kordamp.ikonli.feather.Feather?>
+<?import javafx.scene.layout.Priority?>
+<fx:root xmlns="http://javafx.com/javafx"
+		 xmlns:fx="http://javafx.com/fxml"
+		 fx:controller="moe.nea.frobmatrix.ui.view.ChatRoomView"
+		 type="moe.nea.frobmatrix.ui.view.ChatRoomView">
+	<center>
+		<VBox fx:id="chatMessages"/>
+	</center>
+	<bottom>
+		<HBox>
+			<TextField fx:id="textField">
+				<HBox.hgrow>
+					<Priority fx:value="ALWAYS"/>
+				</HBox.hgrow>
+			</TextField>
+			<Button fx:id="submitButton" styleClass="button-icon flat" onAction="#sendMessage">
+				<graphic>
+					<FontIcon>
+						<iconCode>
+							<Feather fx:value="SEND"/>
+						</iconCode>
+					</FontIcon>
+				</graphic>
+			</Button>
+		</HBox>
+	</bottom>
+</fx:root>

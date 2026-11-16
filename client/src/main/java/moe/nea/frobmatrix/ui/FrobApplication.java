@@ -12,6 +12,7 @@ public class FrobApplication extends Application {
 	static FrobApplication instance;
 	Stage primaryStage;
 	Stage settingsStage;
+	FrobRootPanel rootPanel;
 
 	public static FrobApplication instance() {
 		return instance;
@@ -25,6 +26,10 @@ public class FrobApplication extends Application {
 		}
 		settingsStage.show();
 		settingsStage.requestFocus();
+	}
+
+	public FrobRootPanel getRootPanel() {
+		return rootPanel;
 	}
 
 	public Scene createScene(Parent node) {
@@ -41,7 +46,7 @@ public class FrobApplication extends Application {
 
 		this.primaryStage = primaryStage;
 
-		primaryStage.setScene(createScene(new FrobRootPanel()));
+		primaryStage.setScene(createScene(rootPanel = new FrobRootPanel()));
 		primaryStage.show();
 	}
 }

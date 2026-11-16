@@ -49,7 +49,8 @@ public class SettingsScene extends BorderPane implements Initializable {
 	public void scrollIntoView(Node node) {
 		var contentBounds = scrollPane.getContent().getBoundsInLocal();
 		var nodeBounds = node.getBoundsInParent();
-		scrollPane.setVvalue(nodeBounds.getMinY() / contentBounds.getHeight());
+		if (contentBounds.contains(nodeBounds)) return;
+		scrollPane.setVvalue(Math.max(0, (nodeBounds.getMinY() - contentBounds.getHeight() / 10.0) / contentBounds.getHeight()));
 		node.requestFocus();
 	}
 

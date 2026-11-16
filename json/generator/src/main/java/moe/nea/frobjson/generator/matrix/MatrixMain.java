@@ -77,6 +77,7 @@ public class MatrixMain {
 		clientServerApi.generateRoutes("account-data.yaml");
 		clientServerApi.generateRoutes("profile.yaml");
 		clientServerApi.generateRoutes("password_management.yaml");
+		clientServerApi.generateRoutes("room_send.yaml");
 
 		schemaLibrary.loadDefinitions("api/client-server/definitions/m.mentions.yaml");
 

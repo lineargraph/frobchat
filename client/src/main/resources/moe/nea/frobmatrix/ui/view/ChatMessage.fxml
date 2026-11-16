@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.Text?>
+<?import moe.nea.frobmatrix.ui.view.ChatMessage?>
+<fx:root xmlns="http://javafx.com/javafx"
+		 xmlns:fx="http://javafx.com/fxml"
+		 fx:controller="moe.nea.frobmatrix.ui.view.ChatMessage"
+		 type="moe.nea.frobmatrix.ui.view.ChatMessage">
+	<Text text="${controller.authorName + ': ' + controller.messageText}"/>
+</fx:root>

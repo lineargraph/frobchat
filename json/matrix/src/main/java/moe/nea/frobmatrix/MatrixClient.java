@@ -6,11 +6,14 @@ import io.reactivex.rxjava3.subjects.BehaviorSubject;
 import io.reactivex.rxjava3.subjects.PublishSubject;
 import moe.nea.frobmatrix.api.MatrixRESTClient;
 import moe.nea.frobmatrix.api.ResponseHelpers;
+import moe.nea.frobmatrix.api.Route;
 import moe.nea.frobmatrix.api.clientserver.routes.profile.DeleteProfileField;
 import moe.nea.frobmatrix.api.clientserver.routes.profile.GetUserProfile;
 import moe.nea.frobmatrix.api.clientserver.routes.profile.SetProfileField;
+import moe.nea.frobmatrix.api.clientserver.routes.roomsend.SendMessage;
 import moe.nea.frobmatrix.api.clientserver.routes.sync.Sync;
 import moe.nea.frobmatrix.api.clientserver.routes.whoami.GetTokenOwner;
+import moe.nea.frobmatrix.event.EventContent;
 import moe.nea.frobmatrix.storage.MatrixStorage;
 import moe.nea.frobmatrix.types.AccountData;
 import moe.nea.frobmatrix.types.AccountDataImpl;
@@ -28,6 +31,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -191,6 +196,31 @@ public class MatrixClient {
 		var userProfile = restClient.execute(new GetUserProfile(getLogInInfo().userId()));
 		log.info("Received user profile: {}", userProfile.displayname());
 		this.userProfile.onNext(userProfile);
+	}
+
+	public <T> Single<T> executeRequest(Route<T> route) {
+		return Single.fromFuture(CompletableFuture.supplyAsync(() -> getRestClient().execute(route)));
+	}
+
+	public Single<MxEventId> sendMessageEvent(
+		MxRoomId roomId,
+		EventContent<?> event
+	) {
+		var type = event.type();
+		var asJson = ResponseHelpers.toJsonValue(event);
+		var transactionId = UUID.randomUUID().toString();
+		// TODO: handle message queueing and such here. in particular, we want:
+		// - retrying of message sending
+		// - handling of M_DUPLICATE_ANNOTATION
+		// - returning an observable that indicates the pending message
+		// - potential saving to local state as a to-send message in case the sending takes longer still
+		log.info("Sending message {}", event);
+		return executeRequest(new SendMessage(
+			asJson,
+			roomId,
+			type.type(),
+			transactionId
+		)).map(SendMessage.Response::eventId);
 	}
 
 	public Observable<String> getDisplayName() {

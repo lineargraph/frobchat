@@ -1,12 +1,15 @@
 package moe.nea.frobmatrix.types.room;
 
 import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.subjects.BehaviorSubject;
 import io.reactivex.rxjava3.subjects.ReplaySubject;
 import moe.nea.frobmatrix.MatrixClient;
+import moe.nea.frobmatrix.MxEventId;
 import moe.nea.frobmatrix.MxRoomId;
 import moe.nea.frobmatrix.MxUserId;
 import moe.nea.frobmatrix.api.clientserver.definitions.clienteventwithoutroomid.ClientEventWithoutRoomId;
+import moe.nea.frobmatrix.event.EventContent;
 import moe.nea.frobmatrix.event.EventTypes;
 import moe.nea.frobmatrix.event.ParsedEventContent;
 import moe.nea.frobmatrix.event.types.Message;
@@ -132,6 +135,10 @@ public class MatrixRoomImpl implements MatrixRoom {
 	@Override
 	public MxRoomId roomId() {
 		return roomId;
+	}
+
+	@Override public Single<MxEventId> sendMessageEvent(EventContent<?> message) {
+		return matrixClient().sendMessageEvent(roomId(), message);
 	}
 
 	@Override
