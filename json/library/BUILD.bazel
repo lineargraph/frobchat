@@ -1,16 +1,33 @@
-load("@rules_java//java:defs.bzl", "java_binary", "java_library")
+load("@contrib_rules_jvm//java:defs.bzl", "JUNIT5_DEPS", "java_test_suite")
+load("@rules_java//java:defs.bzl", "java_binary", "java_library", "java_test")
+load("@rules_jvm_external//:defs.bzl", "artifact")
 
 java_library(
     name = "library",
-    srcs = glob(["src/main/**/*.java"]),
+    srcs = glob(["src/main/java/**/*.java"]),
     deps = [
-        "@maven//:com_fasterxml_jackson_core_jackson_annotations",
-        "@maven//:com_google_code_gson_gson",
-        "@maven//:org_jetbrains_annotations",
-        "@maven//:org_jspecify_jspecify",
-        "@maven//:org_slf4j_slf4j_api",
-        "@maven//:tools_jackson_core_jackson_core",
-        "@maven//:tools_jackson_core_jackson_databind",
-        "@maven//:tools_jackson_dataformat_jackson_dataformat_yaml",
+        artifact("com.fasterxml.jackson.core:jackson-annotations"),
+        artifact("com.google.code.gson:gson"),
+        artifact("org.jetbrains:annotations"),
+        artifact("org.jspecify:jspecify"),
+        artifact("org.slf4j:slf4j-api"),
+        artifact("tools.jackson.core:jackson-core"),
+        artifact("tools.jackson.core:jackson-databind"),
+        artifact("tools.jackson.dataformat:jackson-dataformat-yaml"),
+    ],
+)
+
+java_test_suite(
+    name = "tests",
+    size = "small",
+    srcs = glob(["src/test/java/**/*.java"]),
+    package_prefixes = [".moe."],
+    runner = "junit5",
+    test_suffixes = ["Test.java"],
+    runtime_deps = JUNIT5_DEPS,
+    deps = [
+        ":library",
+        artifact("org.junit.jupiter:junit-jupiter-api"),
+        artifact("org.hamcrest:hamcrest"),
     ],
 )

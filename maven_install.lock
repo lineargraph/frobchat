@@ -14,7 +14,9 @@
     "org.jetbrains:annotations": 989775437,
     "org.jspecify:jspecify": -382205121,
     "org.junit.jupiter:junit-jupiter": -1032504578,
-    "org.junit.platform:junit-platform-launcher": -779382379,
+    "org.junit.jupiter:junit-jupiter-engine": -1948477529,
+    "org.junit.platform:junit-platform-launcher": -1789613306,
+    "org.junit.platform:junit-platform-reporting": -203187417,
     "org.kordamp.ikonli:ikonli-feather-pack": -1229847007,
     "org.pdfsam.rxjava3:rxjavafx": 176050932,
     "org.projectlombok:lombok": 801552971,
@@ -51,6 +53,7 @@
     "org.junit.platform:junit-platform-commons": 880945443,
     "org.junit.platform:junit-platform-engine": -2133752461,
     "org.junit.platform:junit-platform-launcher": -1164782491,
+    "org.junit.platform:junit-platform-reporting": -708741566,
     "org.kordamp.ikonli:ikonli-bootstrapicons-pack": -2051841516,
     "org.kordamp.ikonli:ikonli-core": 479875469,
     "org.kordamp.ikonli:ikonli-feather-pack": -1511678445,
@@ -67,6 +70,7 @@
     "org.openjfx:javafx-graphics:jar:linux": 438423266,
     "org.openjfx:javafx-swing": 1757242801,
     "org.openjfx:javafx-swing:jar:linux": -1182753683,
+    "org.opentest4j.reporting:open-test-reporting-tooling-spi": 1212162497,
     "org.opentest4j:opentest4j": -1711174392,
     "org.pdfsam.rxjava3:rxjavafx": 1978892171,
     "org.projectlombok:lombok": -1796387573,
@@ -245,6 +249,12 @@
       },
       "version": "6.0.3"
     },
+    "org.junit.platform:junit-platform-reporting": {
+      "shasums": {
+        "jar": "f19c5be871c37ebed493f3152b67a909f89a44dff67c2db8016dfe34167d5730"
+      },
+      "version": "6.0.3"
+    },
     "org.kordamp.ikonli:ikonli-bootstrapicons-pack": {
       "shasums": {
         "jar": "45bc201cb59f865bb275970e088dfde171f4d69c48c116194baf319926c5580c"
@@ -315,6 +325,12 @@
         "linux": "3a56a4aeafb0f913cc4f01dcd1cdcf54a8de335968469f8ba71c6f575602c8b2"
       },
       "version": "17.0.16"
+    },
+    "org.opentest4j.reporting:open-test-reporting-tooling-spi": {
+      "shasums": {
+        "jar": "04ac4ecfcaf60abe0e6d5b18e8306320aec7cd9cbf15e59eeac54fa9faa16902"
+      },
+      "version": "0.2.4"
     },
     "org.opentest4j:opentest4j": {
       "shasums": {
@@ -447,6 +463,12 @@
       "org.jspecify:jspecify",
       "org.junit.platform:junit-platform-engine"
     ],
+    "org.junit.platform:junit-platform-reporting": [
+      "org.apiguardian:apiguardian-api",
+      "org.jspecify:jspecify",
+      "org.junit.platform:junit-platform-launcher",
+      "org.opentest4j.reporting:open-test-reporting-tooling-spi"
+    ],
     "org.kordamp.ikonli:ikonli-bootstrapicons-pack": [
       "org.kordamp.ikonli:ikonli-core"
     ],
@@ -492,6 +514,9 @@
     ],
     "org.openjfx:javafx-swing:jar:linux": [
       "org.openjfx:javafx-graphics"
+    ],
+    "org.opentest4j.reporting:open-test-reporting-tooling-spi": [
+      "org.apiguardian:apiguardian-api"
     ],
     "org.pdfsam.rxjava3:rxjavafx": [
       "io.reactivex.rxjava3:rxjava",
@@ -803,6 +828,17 @@
       "org.junit.platform.launcher.listeners.session",
       "org.junit.platform.launcher.tagexpression"
     ],
+    "org.junit.platform:junit-platform-reporting": [
+      "org.junit.platform.reporting.legacy",
+      "org.junit.platform.reporting.legacy.xml",
+      "org.junit.platform.reporting.open.xml",
+      "org.junit.platform.reporting.shadow.org.opentest4j.reporting.events.api",
+      "org.junit.platform.reporting.shadow.org.opentest4j.reporting.events.core",
+      "org.junit.platform.reporting.shadow.org.opentest4j.reporting.events.git",
+      "org.junit.platform.reporting.shadow.org.opentest4j.reporting.events.java",
+      "org.junit.platform.reporting.shadow.org.opentest4j.reporting.events.root",
+      "org.junit.platform.reporting.shadow.org.opentest4j.reporting.schema"
+    ],
     "org.kordamp.ikonli:ikonli-bootstrapicons-pack": [
       "org.kordamp.ikonli.bootstrapicons"
     ],
@@ -982,6 +1018,9 @@
       "com.sun.javafx.embed.swing.newimpl",
       "javafx.embed.swing"
     ],
+    "org.opentest4j.reporting:open-test-reporting-tooling-spi": [
+      "org.opentest4j.reporting.tooling.spi.htmlreport"
+    ],
     "org.opentest4j:opentest4j": [
       "org.opentest4j"
     ],
@@ -1130,6 +1169,7 @@
       "org.junit.platform:junit-platform-commons",
       "org.junit.platform:junit-platform-engine",
       "org.junit.platform:junit-platform-launcher",
+      "org.junit.platform:junit-platform-reporting",
       "org.kordamp.ikonli:ikonli-bootstrapicons-pack",
       "org.kordamp.ikonli:ikonli-core",
       "org.kordamp.ikonli:ikonli-feather-pack",
@@ -1146,6 +1186,7 @@
       "org.openjfx:javafx-graphics:jar:linux",
       "org.openjfx:javafx-swing",
       "org.openjfx:javafx-swing:jar:linux",
+      "org.opentest4j.reporting:open-test-reporting-tooling-spi",
       "org.opentest4j:opentest4j",
       "org.pdfsam.rxjava3:rxjavafx",
       "org.projectlombok:lombok",
@@ -1189,6 +1230,14 @@
     "org.junit.platform:junit-platform-launcher": {
       "org.junit.platform.launcher.TestExecutionListener": [
         "org.junit.platform.launcher.listeners.UniqueIdTrackingListener"
+      ]
+    },
+    "org.junit.platform:junit-platform-reporting": {
+      "org.junit.platform.launcher.TestExecutionListener": [
+        "org.junit.platform.reporting.open.xml.OpenTestReportGeneratingListener"
+      ],
+      "org.opentest4j.reporting.tooling.spi.htmlreport.Contributor": [
+        "org.junit.platform.reporting.open.xml.JUnitContributor"
       ]
     },
     "org.kordamp.ikonli:ikonli-bootstrapicons-pack": {
