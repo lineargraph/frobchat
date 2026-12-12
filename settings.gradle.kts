@@ -32,7 +32,6 @@ plugins {
 	id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-include(":launcher")
 include(":json:generator")
 include(":json:library")
 include(":json:matrix")
