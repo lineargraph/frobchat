@@ -1,12 +1,26 @@
 package moe.nea.frobjson.generator.matrix;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.nio.file.Path;
+import java.util.Arrays;
 
 public class MatrixMain {
+	public static Logger log = LoggerFactory.getLogger(MatrixMain.class);
+
 	public static void main(String[] args) {
+		if (args.length != 0) {
+			System.err.println("Incorrect arguments: " + Arrays.asList(args));
+			System.exit(1);
+		}
 		var matrixSpecRoot = Path.of(System.getProperty("matrixApi.matrixSpecRoot", "matrix-spec"));
 		var extraSchemasRoot = Path.of(System.getProperty("matrixApi.extraSchemaRoot", "json/matrix/src/main/schemas"));
 		var destinationFolder = Path.of(System.getProperty("matrixApi.destinationFolder", "test-output"));
+		log.info("Configuration:");
+		log.info("matrixApi.matrixSpecRoot: {}", matrixSpecRoot);
+		log.info("matrixApi.extraSchemaRoot: {}", extraSchemasRoot);
+		log.info("matrixApi.destinationFolder: {}", destinationFolder);
 		var matrixGenerator = new MatrixGenerator(matrixSpecRoot, destinationFolder, extraSchemasRoot);
 		var clientServerApi = matrixGenerator.apiGenerator("client-server");
 		var schemaLibrary = matrixGenerator.schemaLibrary();

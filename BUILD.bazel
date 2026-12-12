@@ -1,0 +1,15 @@
+# genrule(
+#     name = "matrix-spec-files",
+#     srcs = ["matrix-spec"],
+#     outs = ["matrix-spec-files"],
+#     cmd = """
+# 		echo hi > $@ # data data-definitions
+# 	""",
+#     visibility = ["//json/matrix:__pkg__"],
+# )
+
+filegroup(
+    name = "matrix-spec-files",
+    srcs = ["matrix-spec"],
+    visibility = ["//json/matrix:__pkg__"],
+)

@@ -2,11 +2,16 @@ load("@contrib_rules_jvm//java:defs.bzl", "JUNIT5_DEPS", "java_test_suite")
 load("@rules_java//java:defs.bzl", "java_binary", "java_library", "java_plugin", "java_test")
 load("@rules_jvm_external//:defs.bzl", "artifact")
 
-java_library(
+java_binary(
     name = "generator",
     srcs = glob(["src/main/java/**/*.java"]),
+    main_class = "moe.nea.frobjson.generator.matrix.MatrixMain",
     plugins = [
         ":lombok_plugin",
+    ],
+    visibility = ["//visibility:public"],
+    runtime_deps = [
+        artifact("org.slf4j:slf4j-simple"),
     ],
     deps = [
         artifact("com.fasterxml.jackson.core:jackson-annotations"),
