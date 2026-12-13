@@ -32,3 +32,37 @@ filegroup(
     srcs = glob(["src/main/java/**/*.java"]) + [":schema_sources.srcjar"],
 )
 
+java_library(
+    name = "matrix",
+    srcs = [":java_sources"],
+    deps = [
+        "//json/library",
+        "@maven//:com_fasterxml_jackson_core_jackson_annotations",
+        "@maven//:org_jspecify_jspecify",
+        "@maven//:org_slf4j_slf4j_api",
+        "@maven//:tools_jackson_core_jackson_core",
+        "@maven//:tools_jackson_core_jackson_databind",
+        artifact("io.reactivex.rxjava3:rxjava"),
+        artifact("org.pdfsam.rxjava3:rxjavafx"),
+    ],
+)
+
+java_test_suite(
+    name = "tests",
+    size = "small",
+    srcs = glob(["src/test/java/**/*.java"]),
+    package_prefixes = [".moe."],
+    resources = glob(["src/test/resources/**"]),
+    runner = "junit5",
+    test_suffixes = ["Test.java"],
+    runtime_deps = JUNIT5_DEPS + ["@maven//:org_slf4j_slf4j_simple"],
+    deps = [
+        ":matrix",
+        "//json/library",
+        "@maven//:io_reactivex_rxjava3_rxjava",
+        "@maven//:tools_jackson_core_jackson_core",
+        "@maven//:tools_jackson_core_jackson_databind",
+        artifact("org.junit.jupiter:junit-jupiter-api"),
+        artifact("org.hamcrest:hamcrest"),
+    ],
+)

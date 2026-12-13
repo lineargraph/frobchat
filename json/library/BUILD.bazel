@@ -25,7 +25,7 @@ java_test_suite(
     package_prefixes = [".moe."],
     runner = "junit5",
     test_suffixes = ["Test.java"],
-    runtime_deps = JUNIT5_DEPS,
+    runtime_deps = JUNIT5_DEPS + ["@maven//:org_slf4j_slf4j_simple"],
     deps = [
         ":library",
         artifact("org.junit.jupiter:junit-jupiter-api"),
