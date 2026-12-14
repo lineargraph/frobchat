@@ -27,7 +27,7 @@ sbom(
 
 spdx(
     name = "spdx",
-    format = "json",
+    format = "json-ld",
     sbom = ":sbom",
 )
 
