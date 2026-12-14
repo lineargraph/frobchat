@@ -30,3 +30,6 @@ javafx-controls = { module = "org.openjfx:javafx-controls", version.ref = "javaf
 javafx-graphics = { module = "org.openjfx:javafx-graphics", version.ref = "javafx" }
 javafx-base = { module = "org.openjfx:javafx-base", version.ref = "javafx" }
 javafx-fxml = { module = "org.openjfx:javafx-fxml", version.ref = "javafx" }
+
+[bundles]
+javafx = ["javafx-base", "javafx-controls", "javafx-fxml", "javafx-graphics"]
