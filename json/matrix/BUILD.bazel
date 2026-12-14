@@ -35,6 +35,7 @@ filegroup(
 java_library(
     name = "matrix",
     srcs = [":java_sources"],
+    visibility = ["//visibility:public"],
     deps = [
         "//json/library",
         "@maven//:com_fasterxml_jackson_core_jackson_annotations",

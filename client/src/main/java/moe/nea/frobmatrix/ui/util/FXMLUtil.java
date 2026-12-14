@@ -25,7 +25,7 @@ public class FXMLUtil {
 	}
 
 	public static <T> Parent load(Class<T> controller, Supplier<T> constructor) {
-		var loader = new FXMLLoader(controller.getResource(controller.getSimpleName() + ".fxml"));
+		var loader = new FXMLLoader(Objects.requireNonNull(controller.getResource(controller.getSimpleName() + ".fxml")));
 		loader.setControllerFactory(type -> {
 			if (type == controller)
 				return constructor.get();

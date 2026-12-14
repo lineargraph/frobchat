@@ -3,6 +3,7 @@ junit = "6.0.3"
 slf4j = "2.0.17"
 javapoet = "0.16.0"
 gson = "2.14.0"
+javafx = "27.0.1"
 
 [libraries]
 gemsfx = { module = "com.dlsc.gemsfx:gemsfx", version = "4.5.0" }
@@ -25,3 +26,7 @@ junit-platform-reporting = { module = "org.junit.platform:junit-platform-reporti
 hamcrest = { module = "org.hamcrest:hamcrest", version = "3.0" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+javafx-controls = { module = "org.openjfx:javafx-controls", version.ref = "javafx" }
+javafx-graphics = { module = "org.openjfx:javafx-graphics", version.ref = "javafx" }
+javafx-base = { module = "org.openjfx:javafx-base", version.ref = "javafx" }
+javafx-fxml = { module = "org.openjfx:javafx-fxml", version.ref = "javafx" }

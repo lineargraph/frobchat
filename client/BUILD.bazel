@@ -1,0 +1,36 @@
+load("@contrib_rules_jvm//java:defs.bzl", "JUNIT5_DEPS", "java_test_suite")
+load("@rules_java//java:defs.bzl", "java_binary", "java_import", "java_library", "java_plugin", "java_test")
+load("@rules_jvm_external//:defs.bzl", "artifact")
+
+java_binary(
+    name = "client",
+    srcs = glob(["src/main/java/**/*.java"]),
+    javacopts = [
+        "-Xep:CheckReturnValue:WARN",
+    ],
+    main_class = "moe.nea.frobmatrix.ui.Launcher",
+    resources = glob(["src/main/resources/**"]),
+    runtime_deps = [
+        "@maven//:org_slf4j_slf4j_simple",
+    ],
+    deps = [
+        artifact("org.openjfx:javafx-controls"),
+        artifact("org.openjfx:javafx-graphics"),
+        artifact("org.openjfx:javafx-base"),
+        artifact("org.openjfx:javafx-fxml"),
+        artifact("org.kordamp.ikonli:ikonli-feather-pack"),
+        artifact("io.github.mkpaz:atlantafx-base"),
+        artifact("com.dlsc.gemsfx:gemsfx"),
+        "//fxutils",
+        "//json/library",
+        "//json/matrix",
+        "@maven//:io_reactivex_rxjava3_rxjava",
+        "@maven//:org_kordamp_ikonli_ikonli_javafx",
+        "@maven//:org_openjfx_javafx_base_linux",
+        "@maven//:org_openjfx_javafx_controls_linux",
+        "@maven//:org_openjfx_javafx_fxml_linux",
+        "@maven//:org_openjfx_javafx_graphics_linux",
+        "@maven//:org_pdfsam_rxjava3_rxjavafx",
+        "@maven//:org_slf4j_slf4j_api",
+    ],
+)

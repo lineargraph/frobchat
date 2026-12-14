@@ -1,0 +1,24 @@
+load("@contrib_rules_jvm//java:defs.bzl", "JUNIT5_DEPS", "java_test_suite")
+load("@rules_java//java:defs.bzl", "java_binary", "java_import", "java_library", "java_plugin", "java_test")
+load("@rules_jvm_external//:defs.bzl", "artifact")
+
+java_library(
+    name = "annotations",
+    srcs = glob(["src/annotations/java/**/*.java"]),
+)
+
+java_plugin(
+    name = "processor",
+    srcs = glob(["src/processor/java/**/*.java"]),
+    processor_class = "moe.nea.frobmatrix.fxutils.processor.FXPropertyProcessor",
+    deps = [
+        ":annotations",
+    ],
+)
+
+java_library(
+    name = "fxutils",
+    exported_plugins = [":processor"],
+    visibility = ["//visibility:public"],
+    exports = [":annotations"],
+)
