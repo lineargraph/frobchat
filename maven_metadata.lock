@@ -1,0 +1,192 @@
+{
+  "com.dlsc.gemsfx:gemsfx": {
+    "license": "Apache-2.0",
+    "supplier": "DLSC Software & Consulting",
+    "supplier_url": "https://www.dlsc.com"
+  },
+  "com.dlsc.pickerfx:pickerfx": {
+    "license": "Apache-2.0",
+    "supplier": "DLSC Software & Consulting",
+    "supplier_url": "https://dlsc.com"
+  },
+  "com.fasterxml.jackson.core:jackson-annotations": {
+    "license": "Apache-2.0",
+    "supplier": "FasterXML",
+    "supplier_url": "http://fasterxml.com/"
+  },
+  "com.github.weisj:jsvg": {
+    "license": "MIT",
+    "supplier": "com.github.weisj",
+    "supplier_url": "https://github.com/weisj"
+  },
+  "com.google.code.findbugs:jsr305": {
+    "license": "Apache-2.0"
+  },
+  "com.google.code.gson:gson": {
+    "license": "Apache-2.0",
+    "supplier": "Google",
+    "supplier_url": "https://www.google.com"
+  },
+  "com.google.errorprone:error_prone_annotations": {
+    "license": "Apache-2.0",
+    "supplier": "Google LLC",
+    "supplier_url": "https://www.google.com"
+  },
+  "com.google.guava:failureaccess": {
+    "license": "Apache-2.0",
+    "supplier": "Google",
+    "supplier_url": "http://www.google.com"
+  },
+  "com.google.guava:guava": {
+    "license": "Apache-2.0"
+  },
+  "com.google.guava:listenablefuture": {
+    "license": "Apache-2.0",
+    "supplier": "Google",
+    "supplier_url": "http://www.google.com"
+  },
+  "com.google.j2objc:j2objc-annotations": {
+    "license": "Apache-2.0",
+    "supplier": "Google",
+    "supplier_url": "https://www.google.com"
+  },
+  "com.palantir.javapoet:javapoet": {
+    "license": "Apache-2.0"
+  },
+  "io.github.mkpaz:atlantafx-base": {
+    "license": "MIT"
+  },
+  "io.reactivex.rxjava3:rxjava": {
+    "license": "Apache-2.0"
+  },
+  "net.synedra:validatorfx": {
+    "license": "BSD-3-Clause"
+  },
+  "org.apiguardian:apiguardian-api": {
+    "license": "Apache-2.0"
+  },
+  "org.controlsfx:controlsfx": {
+    "license": "BSD-3-Clause"
+  },
+  "org.hamcrest:hamcrest": {
+    "license": "BSD-3-Clause"
+  },
+  "org.jetbrains:annotations": {
+    "license": "Apache-2.0",
+    "supplier": "JetBrains",
+    "supplier_url": "https://www.jetbrains.com"
+  },
+  "org.jspecify:jspecify": {
+    "license": "Apache-2.0"
+  },
+  "org.junit.jupiter:junit-jupiter": {
+    "license": "EPL-2.0"
+  },
+  "org.junit.jupiter:junit-jupiter-api": {
+    "license": "EPL-2.0"
+  },
+  "org.junit.jupiter:junit-jupiter-engine": {
+    "license": "EPL-2.0"
+  },
+  "org.junit.jupiter:junit-jupiter-params": {
+    "license": "EPL-2.0"
+  },
+  "org.junit.platform:junit-platform-commons": {
+    "license": "EPL-2.0"
+  },
+  "org.junit.platform:junit-platform-engine": {
+    "license": "EPL-2.0"
+  },
+  "org.junit.platform:junit-platform-launcher": {
+    "license": "EPL-2.0"
+  },
+  "org.junit.platform:junit-platform-reporting": {
+    "license": "EPL-2.0"
+  },
+  "org.kordamp.ikonli:ikonli-bootstrapicons-pack": {
+    "license": "Apache-2.0"
+  },
+  "org.kordamp.ikonli:ikonli-core": {
+    "license": "Apache-2.0"
+  },
+  "org.kordamp.ikonli:ikonli-feather-pack": {
+    "license": "Apache-2.0"
+  },
+  "org.kordamp.ikonli:ikonli-javafx": {
+    "license": "Apache-2.0"
+  },
+  "org.kordamp.ikonli:ikonli-material-pack": {
+    "license": "Apache-2.0"
+  },
+  "org.kordamp.ikonli:ikonli-materialdesign-pack": {
+    "license": "Apache-2.0"
+  },
+  "org.openjfx:javafx-base": {
+    "license": "GPL-2.0-with-classpath-exception",
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.openjfx:javafx-controls": {
+    "license": "GPL-2.0-with-classpath-exception",
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.openjfx:javafx-fxml": {
+    "license": "GPL-2.0-with-classpath-exception",
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.openjfx:javafx-graphics": {
+    "license": "GPL-2.0-with-classpath-exception",
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.openjfx:javafx-swing": {
+    "license": "GPL-2.0-with-classpath-exception",
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.opentest4j.reporting:open-test-reporting-tooling-spi": {
+    "license": "Apache-2.0"
+  },
+  "org.opentest4j:opentest4j": {
+    "license": "Apache-2.0"
+  },
+  "org.pdfsam.rxjava3:rxjavafx": {
+    "license": "Apache-2.0"
+  },
+  "org.projectlombok:lombok": {
+    "license": "MIT"
+  },
+  "org.reactivestreams:reactive-streams": {
+    "license": "MIT-0"
+  },
+  "org.slf4j:slf4j-api": {
+    "license": "MIT",
+    "supplier": "QOS.ch",
+    "supplier_url": "http://www.qos.ch"
+  },
+  "org.slf4j:slf4j-simple": {
+    "license": "MIT",
+    "supplier": "QOS.ch",
+    "supplier_url": "http://www.qos.ch"
+  },
+  "org.snakeyaml:snakeyaml-engine": {
+    "license": "Apache-2.0"
+  },
+  "tools.jackson.core:jackson-core": {
+    "license": "Apache-2.0",
+    "supplier": "FasterXML",
+    "supplier_url": "http://fasterxml.com/"
+  },
+  "tools.jackson.core:jackson-databind": {
+    "license": "Apache-2.0",
+    "supplier": "FasterXML",
+    "supplier_url": "http://fasterxml.com/"
+  },
+  "tools.jackson.dataformat:jackson-dataformat-yaml": {
+    "license": "Apache-2.0",
+    "supplier": "FasterXML",
+    "supplier_url": "http://fasterxml.com/"
+  }
+}

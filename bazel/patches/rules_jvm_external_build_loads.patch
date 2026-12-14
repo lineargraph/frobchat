@@ -1,0 +1,11 @@
+--- private/rules/coursier.bzl
++++ private/rules/coursier.bzl
+@@ -41,6 +41,8 @@
+ load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+ load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+ load("@package_metadata//rules:package_metadata.bzl", "package_metadata")
++load("@package_metadata//licenses/rules:license.bzl", "license")
++load("@@//bazel:supplier.bzl", "supplier")
+ load("@rules_license//rules:package_info.bzl", "package_info")
+ load("@compatibility_proxy//:proxy.bzl", "java_binary", "java_library", "java_plugin")
+ load("@rules_jvm_external//private/rules:pin_dependencies.bzl", "pin_dependencies")

@@ -1,0 +1,23 @@
+{
+  "_comment": "Override POM-derived license/supplier values here. Keys are group:artifact or group:artifact:version. Use null to remove a derived value. Example: {\"com.example:artifact\": {\"license\": \"MIT\", \"supplier\": \"Example Corp\"}}",
+  "org.openjfx:javafx-base": {
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.openjfx:javafx-controls": {
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.openjfx:javafx-fxml": {
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.openjfx:javafx-graphics": {
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  },
+  "org.openjfx:javafx-swing": {
+    "supplier": "OpenJFX",
+    "supplier_url": "https://openjfx.io"
+  }
+}

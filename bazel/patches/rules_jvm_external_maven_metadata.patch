@@ -1,0 +1,98 @@
+--- private/dependency_tree_parser.bzl
++++ private/dependency_tree_parser.bzl
+@@ -107,6 +107,7 @@
+         testonly_artifacts,
+         exclusions,
+         default_visibilities,
++        maven_metadata_json,
+         artifact):
+     to_return = []
+     simple_coord = strip_packaging_and_classifier_and_version(artifact["coordinates"])
+@@ -266,14 +267,62 @@
+ 
+         package_metadata_name = "%s_package_metadata" % target_label
+         target_import_string.append("\tapplicable_licenses = [\":{}\"],".format(package_metadata_name))
++
++        maven_metadata = maven_metadata_json.get(simple_coord)
++        if maven_metadata == None:
++            # Classifiers such as "linux" are part of simple_coord, but the
++            # license and supplier are declared for the artifact as a whole.
++            maven_metadata = maven_metadata_json.get(":".join(simple_coord.split(":")[:2]), {})
++        package_metadata_attributes = []
++
++        license_id = maven_metadata.get("license")
++        if license_id:
++            license_name = "%s_license" % target_label
++            to_return.append("""
++license(
++    name = {license_name},
++    kind = "@package_metadata//licenses/spdx:{license_id}",
++)
++""".format(
++                license_name = repr(license_name),
++                license_id = license_id,
++            ))
++            package_metadata_attributes.append(":" + license_name)
++
++        supplier_name = maven_metadata.get("supplier")
++        if supplier_name:
++            supplier_target = "%s_supplier" % target_label
++            to_return.append("""
++supplier(
++    name = {supplier_target},
++    entity_name = {supplier_name},
++    type = {supplier_type},
++    url = {supplier_url},
++    email = {supplier_email},
++)
++""".format(
++                supplier_target = repr(supplier_target),
++                supplier_name = repr(supplier_name),
++                supplier_type = repr(maven_metadata.get("supplier_type", "organization")),
++                supplier_url = repr(maven_metadata.get("supplier_url", "")),
++                supplier_email = repr(maven_metadata.get("supplier_email", "")),
++            ))
++            package_metadata_attributes.append(":" + supplier_target)
++
++        attributes = ""
++        if package_metadata_attributes:
++            attributes = "    attributes = [{}],\n".format(
++                ", ".join(['"%s"' % attribute for attribute in package_metadata_attributes]),
++            )
+         to_return.append("""
+ package_metadata(
+     name = {package_metadata_name},
+-    purl = {purl},
++{attributes}    purl = {purl},
+     visibility = ["//visibility:public"],
+ )
+ """.format(
+             package_metadata_name = repr(package_metadata_name),
++            attributes = attributes,
+             purl = repr(to_purl(coordinates, scheme_and_host(maven_url))),
+         ))
+     else:
+@@ -441,6 +490,7 @@
+ # Made function public for testing.
+ def _generate_imports(repository_ctx, dependencies, explicit_artifacts, neverlink_artifacts, testonly_artifacts, exclusions, override_targets, override_target_visibilities, skip_maven_local_dependencies):
+     repository_urls = [json.decode(repository)["repo_url"] for repository in repository_ctx.attr.repositories]
++    maven_metadata_json = json.decode(repository_ctx.read(Label("@@//:maven_metadata.lock")))
+ 
+     # The list of java_import/aar_import declaration strings to be joined at the end
+     all_imports = []
+@@ -549,6 +599,7 @@
+                 testonly_artifacts,
+                 exclusions,
+                 default_visibilities,
++                maven_metadata_json,
+                 raw_artifact,
+             ))
+ 
+@@ -565,6 +616,7 @@
+                 testonly_artifacts,
+                 exclusions,
+                 default_visibilities,
++                maven_metadata_json,
+                 artifact,
+             ))
+         else:  # artifact_path == None or packaging == "pom":

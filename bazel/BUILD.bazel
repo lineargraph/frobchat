@@ -1,0 +1,10 @@
+genrule(
+    name = "update_maven_metadata",
+    outs = ["update_maven_metadata_bin"],
+    cmd = """
+	(
+		echo '#!/usr/bin/env bash'
+		echo 'exec python3 bazel/update_maven_metadata.py'
+	)> $@""",
+    executable = True,
+)

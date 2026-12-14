@@ -1,0 +1,5 @@
+exports_files([
+    "rules_go_binary_wrapper_readlink.patch",
+    "rules_jvm_external_build_loads.patch",
+    "rules_jvm_external_maven_metadata.patch",
+])
