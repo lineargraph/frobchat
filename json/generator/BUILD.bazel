@@ -1,13 +1,36 @@
 load("@contrib_rules_jvm//java:defs.bzl", "JUNIT5_DEPS", "java_test_suite")
+load("@package_metadata//purl:purl.bzl", "purl")
+load("@package_metadata//rules:package_metadata.bzl", "package_metadata")
 load("@rules_java//java:defs.bzl", "java_binary", "java_library", "java_plugin", "java_test")
 load("@rules_jvm_external//:defs.bzl", "artifact")
+load("@supply_chain_tools//sbom:sbom.bzl", "sbom")
+load("@supply_chain_tools//sbom:spdx.bzl", "spdx")
+
+package(
+    default_package_metadata = [":package_metadata"],
+)
+
+package_metadata(
+    name = "package_metadata",
+    attributes = [],
+    purl = purl.bazel(
+        "frobchat/json/generator",
+        "1.0.0",
+    ),
+    visibility = ["//visibility:public"],
+)
+
+sbom(
+    name = "sbom",
+    target = ":generator",
+)
 
 java_binary(
     name = "generator",
     srcs = glob(["src/main/java/**/*.java"]),
     main_class = "moe.nea.frobjson.generator.matrix.MatrixMain",
     plugins = [
-        ":lombok_plugin",
+        "@maven//:org_projectlombok_lombok__java_plugin__lombok_launch_AnnotationProcessorHider_AnnotationProcessor",
     ],
     visibility = ["//visibility:public"],
     runtime_deps = [
@@ -26,14 +49,5 @@ java_binary(
         artifact("com.google.guava:guava"),
         artifact("org.projectlombok:lombok"),
         "//json/library",
-    ],
-)
-
-java_plugin(
-    name = "lombok_plugin",
-    generates_api = True,
-    processor_class = "lombok.launch.AnnotationProcessorHider$AnnotationProcessor",
-    deps = [
-        artifact("org.projectlombok:lombok"),
     ],
 )
