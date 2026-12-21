@@ -10,6 +10,15 @@ public interface EllipticCurve {
 
 	BigInteger B();
 
+	boolean isOnCurve(GenericAffinePoint p);
+
+	default GenericAffinePoint inverse(GenericAffinePoint p) {
+		return switch (p) {
+			case AffinePointAtInfinity inf -> inf;
+			case AffinePoint(BigInteger x, BigInteger y) -> EllipticCurve.affinePoint(x, y.negate());
+		};
+	}
+
 	static AffinePoint affinePoint(long x, long y) {
 		return affinePoint(BigInteger.valueOf(x), BigInteger.valueOf(y));
 	}

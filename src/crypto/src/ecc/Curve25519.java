@@ -1,6 +1,9 @@
 package moe.nea.frobmatrix.crypto.ecc;
 
+import moe.nea.frobmatrix.crypto.util.FrobArrays;
+
 import java.math.BigInteger;
+import java.util.random.RandomGenerator;
 
 public class Curve25519 extends MontgomeryCurve implements BasedEllipticCurve {
 	public static final BigInteger
@@ -26,4 +29,22 @@ public class Curve25519 extends MontgomeryCurve implements BasedEllipticCurve {
 		return B;
 	}
 
+	public ECDHSecretKey<Curve25519> generateSecret(RandomGenerator random) {
+		byte[] bytes = new byte[32];
+		random.nextBytes(bytes);
+		return decodeSecretLE(bytes);
+	}
+
+	public ECDHSecretKey<Curve25519> decodeSecretLE(byte[] bytes) {
+		assert bytes.length == 32;
+		bytes[0] &= (byte) 0b11111000;
+		bytes[31] &= 0b01111111;
+		bytes[31] |= 0b01000000;
+		return new ECDHSecretKey<>(this, FrobArrays.toBigIntegerLE(bytes));
+	}
+
+	public ECDHPublicKey<Curve25519> decodePublicLE(byte[] bytes) {
+		bytes[31] &= 0x7f;
+		return new ECDHPublicKey<>(this, FrobArrays.toBigIntegerLE(bytes));
+	}
 }

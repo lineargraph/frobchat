@@ -2,7 +2,7 @@ package moe.nea.frobmatrix.crypto.ecc;
 
 import java.math.BigInteger;
 
-public class ECDHPublicKey<Curve extends MontgomeryCurve & BasedEllipticCurve> {
+public class ECDHPublicKey<Curve extends EllipticCurve & BasedEllipticCurve> {
 	private final Curve curve;
 	private final BigInteger publicKey;
 
