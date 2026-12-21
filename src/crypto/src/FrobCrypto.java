@@ -1,6 +1,7 @@
 package moe.nea.frobmatrix.crypto;
 
 import moe.nea.frobmatrix.crypto.ecc.Curve25519;
+import moe.nea.frobmatrix.crypto.ecc.EllipticCurve;
 import moe.nea.frobmatrix.crypto.ecc.MontgomeryCurve;
 
 import java.math.BigInteger;
@@ -21,7 +22,7 @@ public class FrobCrypto {
 				return BigInteger.ONE;
 			}
 		};
-		var testPointQ = new MontgomeryCurve.RegularAffinePoint(BigInteger.valueOf(3), BigInteger.valueOf(28));
+		var testPointQ = EllipticCurve.affinePoint(BigInteger.valueOf(3), BigInteger.valueOf(28));
 		System.out.println("IsOnCurve(Q): " + testCurve.isOnCurve(testPointQ));
 		var testPointQ2 = testCurve.add(testPointQ, testPointQ);
 		System.out.println("Q2: " + testPointQ2);

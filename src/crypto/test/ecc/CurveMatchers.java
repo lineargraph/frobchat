@@ -1,14 +1,15 @@
 package moe.nea.frobmatrix.crypto.test.ecc;
 
+import moe.nea.frobmatrix.crypto.ecc.EllipticCurve;
 import moe.nea.frobmatrix.crypto.ecc.MontgomeryCurve;
 import org.hamcrest.Description;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
 public class CurveMatchers {
-	public static Matcher<MontgomeryCurve.AffinePoint> isOnCurve(MontgomeryCurve curve) {
+	public static Matcher<EllipticCurve.GenericAffinePoint> isOnCurve(MontgomeryCurve curve) {
 		return new TypeSafeMatcher<>() {
-			@Override protected boolean matchesSafely(MontgomeryCurve.AffinePoint affinePoint) {
+			@Override protected boolean matchesSafely(EllipticCurve.GenericAffinePoint affinePoint) {
 				return curve.isOnCurve(affinePoint);
 			}
 
@@ -18,9 +19,9 @@ public class CurveMatchers {
 		};
 	}
 
-	public static Matcher<MontgomeryCurve.ProjectivePoint> isSamePoint(MontgomeryCurve curve, MontgomeryCurve.Point expectedPoint) {
+	public static Matcher<EllipticCurve.ProjectivePoint> isSamePoint(MontgomeryCurve curve, EllipticCurve.Point expectedPoint) {
 		return new TypeSafeMatcher<>() {
-			@Override protected boolean matchesSafely(MontgomeryCurve.ProjectivePoint point) {
+			@Override protected boolean matchesSafely(EllipticCurve.ProjectivePoint point) {
 				return curve.normalizeProjective(point).equals(curve.normalizeProjective(expectedPoint.asProjective()));
 			}
 

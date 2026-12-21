@@ -10,19 +10,11 @@ public abstract class MontgomeryCurve extends FiniteFieldHelper implements Ellip
 		assert !bASquaredMinus4().equals(BigInteger.ZERO);
 		assert !A().equals(BigInteger.TWO);
 		assert !A().add(BigInteger.TWO).mod(p()).equals(BigInteger.ZERO);
-		assert B().equals(BigInteger.ONE) : "I am bad, and do not know how to do other curves";
+//		assert B().equals(BigInteger.ONE) : "I am bad, and do not know how to do other curves";
 	}
 
-	public static AffinePoint affinePoint(long x, long y) {
-		return new RegularAffinePoint(BigInteger.valueOf(x), BigInteger.valueOf(y));
-	}
-
-	public static AffinePoint affinePointInf() {
-		return new PointAtAffineInfinity();
-	}
-
-	public boolean isOnCurve(AffinePoint p) {
-		if (!(p instanceof RegularAffinePoint(BigInteger x, BigInteger y))) return true;
+	public boolean isOnCurve(GenericAffinePoint p) {
+		if (!(p instanceof AffinePoint(BigInteger x, BigInteger y))) return true;
 		return eq(
 			mul(B(), pow(y, 2)),
 			add(pow(x, 3), add(mul(A(), pow(x, 2)), x))
@@ -41,28 +33,11 @@ public abstract class MontgomeryCurve extends FiniteFieldHelper implements Ellip
 
 	public abstract BigInteger B();
 
-	public AffinePoint inverse(AffinePoint p) {
+	public GenericAffinePoint inverse(GenericAffinePoint p) {
 		return switch (p) {
-			case PointAtAffineInfinity _ -> new PointAtAffineInfinity();
-			case RegularAffinePoint(BigInteger x, BigInteger y) -> new RegularAffinePoint(x, sub(BigInteger.ZERO, y));
+			case AffinePointAtInfinity inf -> inf;
+			case AffinePoint(BigInteger x, BigInteger y) -> EllipticCurve.affinePoint(x, y.negate());
 		};
-	}
-
-	public sealed interface AffinePoint extends Point {
-
-	}
-
-	/// Represents a point on a curve with `(x,y)`
-	public record RegularAffinePoint(BigInteger x, BigInteger y) implements AffinePoint {
-		@Override public ProjectivePoint asProjective() {
-			return new ProjectivePoint(x, BigInteger.ONE);
-		}
-	}
-
-	public record PointAtAffineInfinity() implements AffinePoint {
-		@Override public ProjectivePoint asProjective() {
-			return new ProjectivePoint(BigInteger.ONE, BigInteger.ZERO);
-		}
 	}
 
 	public static final BigInteger FOUR = BigInteger.valueOf(4);
@@ -70,7 +45,7 @@ public abstract class MontgomeryCurve extends FiniteFieldHelper implements Ellip
 	private final BigInteger APLUS2OVERFOUR = div(add(A(), BigInteger.TWO), FOUR);
 
 	public ProjectivePoint multiplyProjective(BigInteger multiplier, ProjectivePoint P) {
-		var R0 = affinePointInf().asProjective();
+		var R0 = EllipticCurve.projectivePointAtInf();
 		var R1 = P;
 		for (int i = multiplier.bitLength(); --i >= 0; ) {
 			var bit = multiplier.testBit(i);
@@ -79,17 +54,17 @@ public abstract class MontgomeryCurve extends FiniteFieldHelper implements Ellip
 				R0 = R1;
 				R1 = temp;
 			}
-			var A = add(R0.X, R0.Z);
-			var B = sub(R0.X, R0.Z);
-			var C = add(R1.X, R1.Z);
-			var D = sub(R1.X, R1.Z);
+			var A = add(R0.X(), R0.Z());
+			var B = sub(R0.X(), R0.Z());
+			var C = add(R1.X(), R1.Z());
+			var D = sub(R1.X(), R1.Z());
 
 			var U = mul(B, C);
 			var V = mul(A, D);
 
 			R1 = new ProjectivePoint(
-				mul(P.Z, pow(add(U, V), 2)),
-				mul(P.X, pow(sub(U, V), 2)));
+				mul(P.Z(), pow(add(U, V), 2)),
+				mul(P.X(), pow(sub(U, V), 2)));
 
 			var S = pow(A, 2);
 			var T = pow(B, 2);
@@ -135,10 +110,10 @@ public abstract class MontgomeryCurve extends FiniteFieldHelper implements Ellip
 		);
 	}
 
-	public AffinePoint add(AffinePoint p0, AffinePoint q0) {
-		if (!(p0 instanceof RegularAffinePoint(BigInteger x1, BigInteger y1))) return q0;
-		if (!(q0 instanceof RegularAffinePoint(BigInteger x2, BigInteger y2))) return p0;
-		if (eq(y1, BigInteger.ZERO) && eq(x1, BigInteger.ZERO)) return new PointAtAffineInfinity();
+	public GenericAffinePoint add(GenericAffinePoint p0, GenericAffinePoint q0) {
+		if (!(p0 instanceof AffinePoint(BigInteger x1, BigInteger y1))) return q0;
+		if (!(q0 instanceof AffinePoint(BigInteger x2, BigInteger y2))) return p0;
+		if (eq(y1, BigInteger.ZERO) && eq(x1, BigInteger.ZERO)) return EllipticCurve.affinePointAtInf();
 		BigInteger slope;
 		if (eq(x1, x2)) {
 			if (eq(y1, y2)) {
@@ -156,7 +131,7 @@ public abstract class MontgomeryCurve extends FiniteFieldHelper implements Ellip
 						mul(B(), y1))
 				);
 			} else {
-				return new PointAtAffineInfinity();
+				return EllipticCurve.affinePointAtInf();
 			}
 		} else {
 			// pX != pY
@@ -167,20 +142,9 @@ public abstract class MontgomeryCurve extends FiniteFieldHelper implements Ellip
 		var bSlopeSq = mul(B(), pow(slope, 2));
 		BigInteger x3 = sub(sub(sub(bSlopeSq, A()), x1), x2);
 		BigInteger y3 = sub(mul(sub(add(add(mul(x1, BigInteger.TWO), x2), A()), bSlopeSq), slope), y1);
-		return new RegularAffinePoint(x3, y3);
+		return EllipticCurve.affinePoint(x3, y3);
 	}
 
-
-	/// Represents a point on a curve with `(X:Z)`, where `x = X/Z`, if `z != 0`. This loses information about a point, since we can no longer distinguish between `(x, y)` and `(x, -y)`.
-	public record ProjectivePoint(BigInteger X, BigInteger Z) implements Point {
-		@Override public ProjectivePoint asProjective() {
-			return this;
-		}
-	}
-
-	public sealed interface Point {
-		ProjectivePoint asProjective();
-	}
 
 	public Optional<BigInteger> normalizeProjective(ProjectivePoint point) {
 		if (eq(point.Z(), BigInteger.ZERO)) return Optional.empty();

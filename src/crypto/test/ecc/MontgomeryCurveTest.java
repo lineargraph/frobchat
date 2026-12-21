@@ -1,5 +1,6 @@
 package moe.nea.frobmatrix.crypto.test.ecc;
 
+import moe.nea.frobmatrix.crypto.ecc.EllipticCurve;
 import moe.nea.frobmatrix.crypto.ecc.MontgomeryCurve;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
@@ -25,7 +26,7 @@ class MontgomeryCurveTest {
 
 	@Test
 	void testSmallCurve() {
-		var testPointQ = MontgomeryCurve.affinePoint(3, 28);
+		var testPointQ = EllipticCurve.affinePoint(3, 28);
 		assertThat(
 			testPointQ,
 			CurveMatchers.isOnCurve(smallCurve)
@@ -35,11 +36,11 @@ class MontgomeryCurveTest {
 			testPointQ2,
 			Matchers.allOf(
 				CurveMatchers.isOnCurve(smallCurve),
-				Matchers.equalTo(MontgomeryCurve.affinePoint(61, 35))
+				Matchers.equalTo(EllipticCurve.affinePoint(61, 35))
 			)
 		);
 		assertThat(
-			smallCurve.add(testPointQ2, new MontgomeryCurve.PointAtAffineInfinity()),
+			smallCurve.add(testPointQ2, EllipticCurve.affinePointAtInf()),
 			Matchers.allOf(
 				CurveMatchers.isOnCurve(smallCurve),
 				Matchers.equalTo(testPointQ2)
@@ -47,7 +48,7 @@ class MontgomeryCurveTest {
 		);
 		assertThat(
 			smallCurve.add(testPointQ2, smallCurve.inverse(testPointQ2)),
-			Matchers.equalTo(new MontgomeryCurve.PointAtAffineInfinity())
+			Matchers.equalTo(EllipticCurve.affinePointAtInf())
 		);
 		assertThat(
 			smallCurve.add(smallCurve.add(testPointQ, testPointQ2), smallCurve.inverse(testPointQ2)),
@@ -57,7 +58,7 @@ class MontgomeryCurveTest {
 
 	@Test
 	void testProjSmallCurve() {
-		var testPointQ = MontgomeryCurve.affinePoint(3, 28);
+		var testPointQ = EllipticCurve.affinePoint(3, 28);
 		var projQ = testPointQ.asProjective();
 		var proj2 = smallCurve.doubleProjective(projQ);
 		assertThat(
@@ -90,7 +91,7 @@ class MontgomeryCurveTest {
 			smallCurve.multiplyProjective(BigInteger.ZERO, projQ),
 			CurveMatchers.isSamePoint(
 				smallCurve,
-				MontgomeryCurve.affinePointInf()
+				EllipticCurve.affinePointAtInf()
 			)
 		);
 		assertThat(
