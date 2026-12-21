@@ -24,6 +24,18 @@ public class ECDHSecretKeyTest {
 		);
 	}
 
+
+	@Test void RFC7748IterTest() {
+		var curve = Curve25519.INSTANCE;
+		var inputScalar = FrobArrays.fromHexString("0900000000000000000000000000000000000000000000000000000000000000");
+		var oneIter = curve.decodeSecretLE(inputScalar).deriveSharedKey(curve.decodePublicLE(FrobArrays.fromHexString("0900000000000000000000000000000000000000000000000000000000000000")));
+		assertThat(
+			oneIter,
+			Matchers.equalTo(FrobArrays.integerLEFromHexString("422c8e7a6227d7bca1350b3e2bb7279f7897b87bb6854b783c60e80311ae3079"))
+		);
+		// TODO: unsure how to iterate this
+	}
+
 	@Test
 	void RFC7748TestVectors() {
 		var curve = Curve25519.INSTANCE;
