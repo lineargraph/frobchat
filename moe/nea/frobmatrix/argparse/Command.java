@@ -1,0 +1,56 @@
+package moe.nea.frobmatrix.argparse;
+
+import org.jspecify.annotations.Nullable;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class Command {
+	private final @Nullable Command parent;
+	private final Map<String, Option<?>> longOptions = new HashMap<>();
+	private final Map<Character, Option<?>> shortOptions = new HashMap<>();
+
+	public @Nullable Command getParent() {
+		return parent;
+	}
+
+	public Command(@Nullable Command parent) {
+		this.parent = parent;
+	}
+
+	public <O extends Option<?>> O addLongOption(String name, O option) {
+		this.longOptions.put(name, option);
+		return option;
+	}
+
+	public <O extends Option<?>> O addShortOption(char name, O option) {
+		this.shortOptions.put(name, option);
+		return option;
+	}
+
+	public Option<?> getLongOption(String name) {
+		var option = this.longOptions.get(name);
+		if (option == null && getParent() != null)
+			option = getParent().getLongOption(name);
+		return option;
+	}
+
+	public Option<?> getShortOption(char name) {
+		var option = this.shortOptions.get(name);
+		if (option == null && getParent() != null)
+			option = getParent().getShortOption(name);
+		return option;
+	}
+
+	public CommandInvocation parse(List<String> args) {
+		var parser = new CommandParser(this, args);
+		parser.parseArguments();
+		return parser.getInvocation();
+	}
+
+	public CommandInvocation parse(String[] args) {
+		return parse(Arrays.asList(args));
+	}
+}
