@@ -31,4 +31,20 @@ public class Options {
 			}
 		};
 	}
+
+	public static ArgumentValueParser<Integer> integer() {
+		return new ArgumentValueParser<>() {
+			@Override public Integer fromString(String value) {
+				try {
+					return Integer.parseInt(value);
+				} catch (NumberFormatException e) {
+					throw new ArgumentParsingException("should be a number", e);
+				}
+			}
+
+			@Override public Class<Integer> getArgumentType() {
+				return Integer.class;
+			}
+		};
+	}
 }

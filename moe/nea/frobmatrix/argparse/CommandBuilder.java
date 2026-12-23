@@ -14,6 +14,14 @@ public class CommandBuilder {
 		return command;
 	}
 
+	public <T> Option<T> option(char ch, String name, ArgumentParser<T> argumentParser) {
+		return option(ch, name, argumentParser, null);
+	}
+
+	public <T> Option<T> option(char ch, String name, ArgumentParser<T> argumentParser, @Nullable Consumer<Option.Builder<T>> init) {
+		return shortOption(ch, longOption(name, argumentParser, init));
+	}
+
 	public <T> Option<T> longOption(String name, ArgumentParser<T> argumentParser) {
 		return longOption(name, argumentParser, null);
 	}
