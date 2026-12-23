@@ -5,7 +5,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 
 public class CommandParser {
-	private final Command command;
+	private Command command;
 	private final CommandInvocation invocation;
 	private final List<String> arguments;
 	private int index;
@@ -72,7 +72,12 @@ public class CommandParser {
 				parseOption(option);
 			}
 		} else {
-			throw new RuntimeException("Unknown unnamed argument");
+			var subCommand = command.getSubCommand(argument);
+			if (subCommand == null) {
+				throw new RuntimeException("Unknown unnamed argument");
+			}
+			this.command = subCommand;
+			invocation.setCommand(command);
 		}
 	}
 }

@@ -1,16 +1,20 @@
 package moe.nea.frobmatrix.argparse;
 
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class Command {
 	private final @Nullable Command parent;
 	private final Map<String, Option<?>> longOptions = new HashMap<>();
 	private final Map<Character, Option<?>> shortOptions = new HashMap<>();
+	private final Map<String, Command> children = new HashMap<>();
+	private @Nullable Consumer<CommandInvocation> executor;
 
 	public @Nullable Command getParent() {
 		return parent;
@@ -18,6 +22,22 @@ public class Command {
 
 	public Command(@Nullable Command parent) {
 		this.parent = parent;
+	}
+
+	public @Nullable Consumer<CommandInvocation> getExecutor() {
+		return executor;
+	}
+
+	public void setExecutor(@NonNull Consumer<CommandInvocation> executor) {
+		this.executor = executor;
+	}
+
+	public void addSubCommand(String name, Command command) {
+		children.put(name, command);
+	}
+
+	public @Nullable Command getSubCommand(String name) {
+		return children.get(name);
 	}
 
 	public <O extends Option<?>> O addLongOption(String name, O option) {
