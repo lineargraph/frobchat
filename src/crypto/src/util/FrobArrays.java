@@ -1,6 +1,9 @@
 package moe.nea.frobmatrix.crypto.util;
 
 import java.math.BigInteger;
+import java.nio.ByteBuffer;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 
 public class FrobArrays {
 	public static void reverse(byte[] bytes) {
@@ -46,5 +49,30 @@ public class FrobArrays {
 
 	public static BigInteger integerLEFromHexString(String hexString) {
 		return toBigIntegerLE(fromHexString(hexString));
+	}
+
+	public static ByteBuffer secureRandomArray(int size) {
+		try {
+			byte[] bytes = new byte[size];
+			SecureRandom.getInstanceStrong()
+				.nextBytes(bytes);
+			return ByteBuffer.wrap(bytes);
+		} catch (NoSuchAlgorithmException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	public static String byteVectorToString(ByteBuffer buffer) {
+		buffer = buffer.duplicate();
+		var sb = new StringBuilder(buffer.remaining() * 3 - 1);
+		while (buffer.hasRemaining()) {
+			int idx = Byte.toUnsignedInt(buffer.get());
+			if (!sb.isEmpty())
+				sb.append(':');
+			sb.append(hexChars.charAt(idx / 16))
+				.append(hexChars.charAt(idx % 16));
+		}
+		return sb.toString();
+
 	}
 }
