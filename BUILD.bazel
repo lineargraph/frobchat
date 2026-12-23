@@ -13,3 +13,8 @@ filegroup(
     srcs = ["matrix-spec"],
     visibility = ["//json/matrix:__pkg__"],
 )
+
+alias(
+	name = "crypto-tool",
+	actual = "//moe/nea/frobmatrix/crypto/tool",
+)

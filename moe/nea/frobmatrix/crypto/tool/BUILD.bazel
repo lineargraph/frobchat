@@ -1,0 +1,39 @@
+load("@contrib_rules_jvm//java:defs.bzl", "JUNIT5_DEPS", "java_test_suite")
+load("@package_metadata//purl:purl.bzl", "purl")
+load("@package_metadata//rules:package_metadata.bzl", "package_metadata")
+load("@rules_java//java:defs.bzl", "java_binary", "java_library", "java_test")
+load("@rules_jvm_external//:defs.bzl", "artifact")
+load("@supply_chain_tools//sbom:sbom.bzl", "sbom")
+load("@supply_chain_tools//sbom:spdx.bzl", "spdx")
+
+package(
+    default_package_metadata = [":package_metadata"],
+)
+
+package_metadata(
+    name = "package_metadata",
+    attributes = [],
+    purl = purl.bazel(
+        package_name(),
+        "1.0.0",
+    ),
+    visibility = ["//visibility:public"],
+)
+
+java_binary(
+    name = "tool",
+    srcs = glob(["*.java"]),
+    main_class = "moe.nea.frobmatrix.crypto.tool.CryptoToolCommand",
+    visibility = ["//visibility:public"],
+    runtime_deps = [
+        "@maven//:org_slf4j_slf4j_simple",
+    ],
+    deps = [
+        artifact("org.jetbrains:annotations"),
+        artifact("org.jspecify:jspecify"),
+        artifact("org.slf4j:slf4j-api"),
+        "//moe/nea/frobmatrix/argparse",
+        "//moe/nea/frobmatrix/util",
+        "//src/crypto",
+    ],
+)

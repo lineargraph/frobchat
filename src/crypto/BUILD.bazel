@@ -37,23 +37,6 @@ java_binary(
     runtime_deps = [":crypto"],
 )
 
-java_binary(
-    name = "tool",
-    srcs = glob(["tool/**/*.java"]),
-    main_class = "moe.nea.frobmatrix.crypto.tool.CryptoToolCommand",
-    runtime_deps = [
-        "@maven//:org_slf4j_slf4j_simple",
-    ],
-    deps = [
-        artifact("org.jetbrains:annotations"),
-        artifact("org.jspecify:jspecify"),
-        artifact("org.slf4j:slf4j-api"),
-        ":crypto",
-        "//moe/nea/frobmatrix/argparse",
-        "//moe/nea/frobmatrix/util",
-    ],
-)
-
 java_test_suite(
     name = "tests",
     size = "small",
