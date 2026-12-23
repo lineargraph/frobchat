@@ -1,5 +1,6 @@
 package moe.nea.frobchat.crypto.chacha;
 
+import moe.nea.frobmatrix.crypto.util.BlockGeneratorInputStream;
 import moe.nea.frobmatrix.crypto.util.XorGeneratorInputStream;
 
 import java.io.InputStream;
@@ -124,5 +125,9 @@ public class ChaChaUtil {
 
 	public static InputStream createCryptStream(InputStream stream, ByteBuffer key, ByteBuffer nonce, int initialBlockCounter) {
 		return createCryptStream(stream, new ChaChaBlockGenerator(key, nonce, initialBlockCounter));
+	}
+
+	public static InputStream createRandomStream(ByteBuffer key, ByteBuffer nonce, int initialBlockCounter) {
+		return new BlockGeneratorInputStream(new ChaChaBlockGenerator(key, nonce, initialBlockCounter));
 	}
 }

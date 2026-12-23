@@ -7,7 +7,7 @@ import java.util.Objects;
 public class CommandInvocation {
 	private final Map<Option<?>, Object> values = new HashMap<>();
 	private Command command;
-	private Command rootCommand;
+	private final Command rootCommand;
 
 	public CommandInvocation(Command command) {
 		this.command = command;
@@ -40,6 +40,6 @@ public class CommandInvocation {
 	}
 
 	public void execute() {
-		Objects.requireNonNull(getCommand().getExecutor(), "subcommand has no executor").accept(this);
+		getCommand().execute(this);
 	}
 }

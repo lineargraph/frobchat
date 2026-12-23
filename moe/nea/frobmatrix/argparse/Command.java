@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 public class Command {
@@ -28,9 +29,18 @@ public class Command {
 		this.executor = executor;
 	}
 
-	public void subCommand(String name, Command command) {
+	public void execute(CommandInvocation invocation) {
+		var executor = getExecutor();
+		if (executor == null) {
+			throw new RuntimeException("No Executor set; Subcommands: " + String.join(", ", children.keySet()));
+		}
+		executor.accept(invocation);
+	}
+
+	public <T extends Command> T subCommand(String name, T command) {
 		children.put(name, command);
-		command.setParent(this);
+		((Command) command).parent = this;
+		return command;
 	}
 
 	public @Nullable Command getSubCommand(String name) {
