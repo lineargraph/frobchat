@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 public class Command {
-	private final @Nullable Command parent;
+	private @Nullable Command parent;
 	private final Map<String, Option<?>> longOptions = new HashMap<>();
 	private final Map<Character, Option<?>> shortOptions = new HashMap<>();
 	private final Map<String, Command> children = new HashMap<>();
@@ -18,10 +18,6 @@ public class Command {
 
 	public @Nullable Command getParent() {
 		return parent;
-	}
-
-	public Command(@Nullable Command parent) {
-		this.parent = parent;
 	}
 
 	public @Nullable Consumer<CommandInvocation> getExecutor() {
@@ -32,8 +28,9 @@ public class Command {
 		this.executor = executor;
 	}
 
-	public void addSubCommand(String name, Command command) {
+	public void subCommand(String name, Command command) {
 		children.put(name, command);
+		command.setParent(this);
 	}
 
 	public @Nullable Command getSubCommand(String name) {
@@ -48,6 +45,44 @@ public class Command {
 	public <O extends Option<?>> O addShortOption(char name, O option) {
 		this.shortOptions.put(name, option);
 		return option;
+	}
+
+	public <T> Option<T> option(char ch, String name, ArgumentParser<T> argumentParser) {
+		return option(ch, name, argumentParser, null);
+	}
+
+	public <T> Option<T> option(char ch, String name, ArgumentParser<T> argumentParser, @Nullable Consumer<Option.Builder<T>> init) {
+		return shortOption(ch, longOption(name, argumentParser, init));
+	}
+
+	public <T> Option<T> longOption(String name, ArgumentParser<T> argumentParser) {
+		return longOption(name, argumentParser, null);
+	}
+
+	public <T> Option<T> longOption(String name, ArgumentParser<T> argumentParser, @Nullable Consumer<Option.Builder<T>> init) {
+		var option = new OptionImpl<>(argumentParser);
+		if (init != null)
+			init.accept(option);
+		return addLongOption(name, option);
+	}
+
+	public <T> Option<T> longOption(String name, Option<T> option) {
+		return addLongOption(name, option);
+	}
+
+	public <T> Option<T> shortOption(char ch, ArgumentParser<T> argumentParser) {
+		return shortOption(ch, argumentParser, null);
+	}
+
+	public <T> Option<T> shortOption(char ch, ArgumentParser<T> argumentParser, @Nullable Consumer<Option.Builder<T>> init) {
+		var option = new OptionImpl<>(argumentParser);
+		if (init != null)
+			init.accept(option);
+		return addShortOption(ch, option);
+	}
+
+	public <T> Option<T> shortOption(char ch, Option<T> option) {
+		return addShortOption(ch, option);
 	}
 
 	public Option<?> getLongOption(String name) {

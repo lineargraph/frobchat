@@ -2,7 +2,6 @@ package moe.nea.frobmatrix.crypto.tool;
 
 import moe.nea.frobchat.crypto.chacha.ChaChaUtil;
 import moe.nea.frobmatrix.argparse.Command;
-import moe.nea.frobmatrix.argparse.CommandBuilder;
 import moe.nea.frobmatrix.argparse.CommandInvocation;
 import moe.nea.frobmatrix.argparse.Option;
 import moe.nea.frobmatrix.argparse.Options;
@@ -11,7 +10,7 @@ import moe.nea.frobmatrix.util.IOUtils;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-public class CryptoToolCommand extends CommandBuilder {
+public class CryptoToolCommand extends Command {
 	public static final String VERSION = "1.0.0";
 	Option<Boolean> version = option('V', "version", Options.flag());
 
@@ -19,6 +18,7 @@ public class CryptoToolCommand extends CommandBuilder {
 		super();
 		subCommand("chacha20-crypt", ChaChaCommand::new);
 	}
+
 
 	static class ChaChaCommand extends CommandBuilder {
 		public ChaChaCommand(Command command) {
