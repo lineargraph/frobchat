@@ -1,11 +1,6 @@
 package moe.nea.frobmatrix.crypto.sha;
 
-import java.nio.ByteBuffer;
-
-import static java.lang.Integer.rotateRight;
-
 public abstract class Sha2Like extends ShaLike {
-
 	static int[] K = {
 		0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5,
 		0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -25,27 +20,4 @@ public abstract class Sha2Like extends ShaLike {
 		0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 	};
 
-	int CH(int x, int y, int z) {
-		return (x & y) ^ (~x & z);
-	}
-
-	int MAJ(int x, int y, int z) {
-		return (x & y) ^ (x & z) ^ (y & z);
-	}
-
-	int BSIG0(int x) {
-		return rotateRight(x, 2) ^ rotateRight(x, 13) ^ rotateRight(x, 22);
-	}
-
-	int BSIG1(int x) {
-		return rotateRight(x, 6) ^ rotateRight(x, 11) ^ rotateRight(x, 25);
-	}
-
-	int SSIG0(int x) {
-		return rotateRight(x, 7) ^ rotateRight(x, 18) ^ (x >>> 3);
-	}
-
-	int SSIG1(int x) {
-		return rotateRight(x, 17) ^ rotateRight(x, 19) ^ (x >>> 10);
-	}
 }

@@ -5,6 +5,10 @@ import java.nio.charset.StandardCharsets;
 
 public class Sha256 extends Sha2Like {
 	protected final int[] H = new int[8];
+	@Override protected int bufferSizeBytes() {
+		return 64;
+	}
+
 
 	public Sha256() {
 		H[0] = 0x6a09e667;

@@ -5,17 +5,16 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 
 /// OID: iso(1) identified-organization(3) oiw(14) secsig(3) algorithms(2) 26
-public class Sha1Util extends ShaLike{
+public class Sha1 extends ShaLike {
 	private int
 		h0 = 0x67452301,
 		h1 = 0xEFCDAB89,
 		h2 = 0x98BADCFE,
 		h3 = 0x10325476,
-		h4 = 0xC3D2E1F0,
-		bc = 0;
+		h4 = 0xC3D2E1F0;
 
 	public static ByteBuffer hash(ByteBuffer buffer) {
-		var sha1 = new Sha1Util();
+		var sha1 = new Sha1();
 		sha1.update(buffer);
 		return sha1.finish();
 	}
@@ -24,9 +23,11 @@ public class Sha1Util extends ShaLike{
 		return hash(ByteBuffer.wrap(text.getBytes(StandardCharsets.UTF_8)));
 	}
 
+	@Override protected int bufferSizeBytes() {
+		return 16 * 4;
+	}
 
-	public void updateBlock(ByteBuffer block) {
-		bc++;
+	protected void updateBlock(ByteBuffer block) {
 		assert block.remaining() == 16 * 4;
 		int[] w = new int[80];
 		block.order(ByteOrder.BIG_ENDIAN).asIntBuffer().get(w, 0, 16);
@@ -45,7 +46,7 @@ public class Sha1Util extends ShaLike{
 			int k;
 			switch (i / 20) {
 				case 0 -> {
-					f = (b & c) | (~b & d);
+					f = CH(b, c, d);
 					k = 0x5A827999;
 				}
 				case 1 -> {
@@ -78,7 +79,7 @@ public class Sha1Util extends ShaLike{
 		h4 = h4 + e;
 	}
 
-	public ByteBuffer getHash() {
+	protected ByteBuffer getHash() {
 		var buffer = ByteBuffer.allocate(20);
 		buffer.putInt(h0).putInt(h1).putInt(h2).putInt(h3).putInt(h4);
 		return buffer.flip();
