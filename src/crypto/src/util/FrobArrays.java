@@ -62,6 +62,10 @@ public class FrobArrays {
 		}
 	}
 
+	public static ByteBuffer byteVector(String text) {
+		return ByteBuffer.wrap(fromHexString(text.replace(":", "")));
+	}
+
 	public static String byteVectorToString(ByteBuffer buffer) {
 		buffer = buffer.duplicate();
 		var sb = new StringBuilder(buffer.remaining() * 3 - 1);

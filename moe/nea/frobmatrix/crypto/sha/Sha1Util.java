@@ -4,7 +4,8 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 
-public class Sha1Util {
+/// OID: iso(1) identified-organization(3) oiw(14) secsig(3) algorithms(2) 26
+public class Sha1Util extends ShaLike{
 	private int
 		h0 = 0x67452301,
 		h1 = 0xEFCDAB89,
@@ -23,33 +24,6 @@ public class Sha1Util {
 		return hash(ByteBuffer.wrap(text.getBytes(StandardCharsets.UTF_8)));
 	}
 
-	private final ByteBuffer buffer = ByteBuffer.allocate(64);
-
-	public void update(ByteBuffer data) {
-		while (data.hasRemaining()) {
-			int l = Math.min(data.remaining(), buffer.remaining());
-			buffer.put(buffer.position(), data, data.position(), l);
-			data.position(data.position() + l);
-			buffer.position(buffer.position() + l);
-			if (!buffer.hasRemaining())
-				updateBlock(buffer.flip());
-		}
-	}
-
-	public ByteBuffer finish() {
-		long messageLength = (bc * 64L + buffer.position()) * 8L;
-		update(ByteBuffer.wrap(new byte[]{(byte) 0x80}));
-		if (buffer.remaining() < 8) {
-			while (buffer.hasRemaining())
-				buffer.put((byte) 0);
-			updateBlock(buffer.flip());
-		}
-		while (buffer.remaining() > 8)
-			buffer.put((byte) 0);
-		buffer.putLong(messageLength);
-		updateBlock(buffer.flip());
-		return getHash();
-	}
 
 	public void updateBlock(ByteBuffer block) {
 		bc++;
